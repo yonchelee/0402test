@@ -1,0 +1,42 @@
+{
+  "topic": "Claude 신규기능",
+  "footer": "@cardnews",
+  "slides": [
+    {
+      "type": "cover",
+      "tag": "AI 트렌드",
+      "title": "Claude,\n이만큼 달라졌다",
+      "subtitle": "2026년 꼭 알아야 할\nClaude 신규기능 4가지"
+    },
+    {
+      "type": "body",
+      "index": "01",
+      "heading": "스킬\n(Skills)",
+      "text": "반복 작업을 '나만의 스킬'로\n저장해두고 재사용.\n\n한 번 만들어두면\n명령어 한 줄로\n똑같은 결과를 매번."
+    },
+    {
+      "type": "body",
+      "index": "02",
+      "heading": "100만\n컨텍스트",
+      "text": "Opus 4.7은 한 번에\n100만 토큰까지 처리.\n\n긴 문서·대형 코드베이스도\n통째로 넣고 대화 가능."
+    },
+    {
+      "type": "body",
+      "index": "03",
+      "heading": "웹에서\n코딩",
+      "text": "Claude Code를 브라우저·\n모바일에서 바로 실행.\n\n클라우드 환경이 알아서\n코드를 받아 작업·커밋까지."
+    },
+    {
+      "type": "body",
+      "index": "04",
+      "heading": "끊김 없는\n긴 작업",
+      "text": "대화가 길어져도\n컨텍스트를 자동 압축.\n\n중간에 멈추지 않고\n큰 작업을 끝까지."
+    },
+    {
+      "type": "cta",
+      "title": "더 똑똑해진\nClaude 써보기",
+      "text": "이번 업데이트,\n저장해두고 활용하세요!",
+      "handle": "@cardnews"
+    }
+  ]
+}
