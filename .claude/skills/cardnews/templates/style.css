@@ -1,0 +1,169 @@
+/* 카드뉴스 공용 스타일 — 비비드·감성 (파스텔/그라데이션)
+   캔버스: 1080 x 1350 (4:5, 인스타 세로형)
+   1px 단위 제어를 위해 px 사용. 색/폰트/간격은 :root 변수에서 일괄 조정. */
+
+@import url('https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700;900&display=swap');
+
+:root {
+  --w: 1080px;
+  --h: 1350px;
+
+  /* 파스텔 그라데이션 팔레트 */
+  --grad-cover: linear-gradient(135deg, #ffd6e7 0%, #c3b1f7 50%, #a0d8ff 100%);
+  --grad-body:  linear-gradient(160deg, #fff5fb 0%, #f3edff 100%);
+  --grad-cta:   linear-gradient(135deg, #ff9ec4 0%, #a78bfa 100%);
+
+  --ink:        #2b2440;   /* 본문 진한 글자 */
+  --ink-soft:   #6b6385;   /* 보조 글자 */
+  --accent:     #7c3aed;   /* 포인트 보라 */
+  --accent-2:   #ff5fa2;   /* 포인트 핑크 */
+  --white:      #ffffff;
+
+  --pad: 96px;            /* 카드 안쪽 여백 */
+  --radius: 40px;
+
+  --font-display: 'Black Han Sans', 'Noto Sans KR', sans-serif;
+  --font-body: 'Noto Sans KR', sans-serif;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body { width: var(--w); height: var(--h); }
+
+.card {
+  position: relative;
+  width: var(--w);
+  height: var(--h);
+  overflow: hidden;
+  font-family: var(--font-body);
+  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------- 공통 장식 ---------- */
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(8px);
+  opacity: 0.55;
+  pointer-events: none;
+}
+.blob.a { width: 420px; height: 420px; background: #ffb3d9; top: -120px; right: -120px; }
+.blob.b { width: 360px; height: 360px; background: #b9a7ff; bottom: -140px; left: -120px; }
+
+/* ---------- 표지 (cover) ---------- */
+.card.cover { background: var(--grad-cover); padding: var(--pad); justify-content: center; }
+.cover .tag {
+  display: inline-block;
+  align-self: flex-start;
+  background: rgba(255,255,255,0.7);
+  color: var(--accent);
+  font-weight: 900;
+  font-size: 34px;
+  letter-spacing: 1px;
+  padding: 16px 30px;
+  border-radius: 999px;
+  margin-bottom: 44px;
+  backdrop-filter: blur(4px);
+}
+.cover .title {
+  font-family: var(--font-display);
+  font-size: 118px;
+  line-height: 1.14;
+  color: var(--ink);
+  text-shadow: 0 4px 24px rgba(124,58,237,0.18);
+  word-break: keep-all;
+}
+.cover .subtitle {
+  margin-top: 40px;
+  font-size: 42px;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--ink-soft);
+  word-break: keep-all;
+}
+.cover .footer {
+  position: absolute;
+  left: var(--pad);
+  bottom: 72px;
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+/* ---------- 본문 (body) ---------- */
+.card.body { background: var(--grad-body); padding: var(--pad); justify-content: flex-start; }
+.body .index {
+  font-family: var(--font-display);
+  font-size: 96px;
+  color: transparent;
+  background: var(--grad-cta);
+  -webkit-background-clip: text;
+  background-clip: text;
+  line-height: 1;
+  margin-bottom: 28px;
+}
+.body .heading {
+  font-family: var(--font-display);
+  font-size: 76px;
+  line-height: 1.2;
+  color: var(--ink);
+  word-break: keep-all;
+  margin-bottom: 48px;
+}
+.body .heading::after {
+  content: "";
+  display: block;
+  width: 140px;
+  height: 12px;
+  margin-top: 28px;
+  border-radius: 999px;
+  background: var(--grad-cta);
+}
+.body .text {
+  font-size: 46px;
+  font-weight: 400;
+  line-height: 1.62;
+  color: var(--ink);
+  word-break: keep-all;
+}
+.body .footer {
+  position: absolute;
+  left: var(--pad);
+  right: var(--pad);
+  bottom: 64px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 30px;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+/* ---------- 마무리 (cta) ---------- */
+.card.cta { background: var(--grad-cta); padding: var(--pad); justify-content: center; align-items: center; text-align: center; color: var(--white); }
+.cta .title {
+  font-family: var(--font-display);
+  font-size: 104px;
+  line-height: 1.18;
+  text-shadow: 0 6px 28px rgba(0,0,0,0.15);
+  word-break: keep-all;
+}
+.cta .text {
+  margin-top: 40px;
+  font-size: 44px;
+  font-weight: 500;
+  line-height: 1.5;
+  opacity: 0.96;
+  word-break: keep-all;
+}
+.cta .handle {
+  margin-top: 72px;
+  display: inline-block;
+  background: rgba(255,255,255,0.95);
+  color: var(--accent);
+  font-weight: 900;
+  font-size: 42px;
+  padding: 22px 48px;
+  border-radius: 999px;
+}
